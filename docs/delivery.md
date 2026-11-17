@@ -71,3 +71,11 @@
 ## Финальная проверка
 
 Развернуть из чистого checkout, выполнить тесты и основные demo-сценарии, сверить документацию с реализацией, проверить ссылки на результаты и удалить секреты из артефактов. Зафиксировать commit финальной сдачи. Сам факт наличия документов не отмечает эти пункты выполненными.
+
+## Фактическая поставка 17 ноября 2026
+
+Кандидат: 6be46ac. Windows tests/vet/build, Linux race, Compose и kind пройдены. Чистый экспорт кандидата прошёл установку зависимостей, тесты, сборку и Compose с новой сборкой образа. Финальная приёмка остановлена на калибровке; H1 overhead и валидный soak открыты. Матрица: acceptance.md.
+
+Файлы находятся в delivery/: proxyLight-main.zip, proxyLight-measurements.zip, delivery-manifest.json, report/proxyLight-report.docx и PDF, video/proxyLight-demo.mp4. Архив измерений сохраняет три серии отдельно, включая raw data и профили; SHA256SUMS внутри каждого архива проверяется чтением всех записей. Manifest снаружи связывает commit, image и SHA-256 архивов.
+
+Воспроизведение демо: `python scripts/demo_server.py up`, затем в отдельном процессе `python scripts/demo_server.py serve`. Открыть http://127.0.0.1:18050. Стадии переключаются локальными POST /stage/0 ... /stage/5; 3 останавливает только synthetic shadow. Завершение: `python scripts/demo_server.py down`. Порты 18000, 18050, 18080, 18090, 18091 привязаны к loopback. Для автоматической записи используется scripts/record_demo.cjs и Playwright с установленным Chrome; путь к runtime при необходимости адаптировать. Видео записывает только browser viewport, 1080p, русские подписи, без озвучки.
