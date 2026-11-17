@@ -1,5 +1,7 @@
 # Архитектура
 
+Фактические модули и компромиссы проверены 17 ноября 2026 года. Публикация snapshot выполняется под mutex; слово atomic обозначает целостную смену поколения, а не использование atomic.Pointer. Матрица доказательств: [приёмка](acceptance.md).
+
 ## Общая модель
 
 Один бинарный файл содержит data plane и control plane. Data plane обрабатывает запросы; control plane читает конфигурацию, валидирует и публикует snapshot. Разделение логическое: микросервисы для прототипа не требуются.
@@ -28,16 +30,16 @@ Client -> HTTP/TLS -> Router -> Limits -> ReverseProxy -> Primary
 |---|---|
 | `internal/app` | Создание зависимостей и lifecycle |
 | `internal/config` | DTO, YAML/JSON, валидация и компиляция snapshot |
-| `internal/controller/file` | Watch файла, debounce, запуск reload |
-| `internal/controller/kubernetes` | Informers, reconciliation и перевод ресурсов во внутреннюю модель |
+| `internal/app` | Polling файла, стабилизация, запуск reload |
+| `internal/controller/kubernetes` | REST list/watch, reconciliation и перевод ресурсов во внутреннюю модель |
 | `internal/router` | Индексы кандидатов и проверка условий |
-| `internal/proxy` | ReverseProxy, Rewrite, основной ответ, ошибки |
-| `internal/upstream` | Endpoints, transports, балансировка и health checks |
+| `internal/app` | ReverseProxy, Rewrite, основной ответ, ошибки |
+| `internal/app` | Endpoints, transports, балансировка и health checks |
 | `internal/mirror` | Sampling, capture, ownership, очередь и workers |
-| `internal/policy` | Fallback, разрешённые методы и ограничения |
-| `internal/ratelimit` | Локальный token bucket |
+| `internal/app` | Fallback, разрешённые методы и ограничения |
+| `internal/app` | Локальный token bucket |
 | `internal/observability` | Метрики, структурированные логи, измерения |
-| `internal/admin` | Health/readiness/reload и закрытая диагностика |
+| `internal/app` | Health/readiness/reload и закрытая диагностика |
 
 Интерфейсы вводятся на границах источников конфигурации, transport и тестируемого времени. Не требуется интерфейс для каждой структуры.
 
@@ -45,7 +47,7 @@ Client -> HTTP/TLS -> Router -> Limits -> ReverseProxy -> Primary
 
 Основа: `net/http.Server`, `httputil.ReverseProxy`, переиспользуемые `http.Transport`, goroutines и `context.Context`. Сетевой poller предоставляет runtime Go. Самостоятельная реализация epoll/io_uring/event loop не оправдана для данного объёма проекта.
 
-Версию Go и поддерживаемые настройки HTTP/2 проверить при старте реализации. Не считать текущую строку `go` в репозитории подтверждением установленного toolchain.
+Проверенный toolchain — Go 1.27.0. HTTP/2 поверх TLS проверен в обоих направлениях; h2c не заявлен.
 
 Primary и shadow имеют отдельные transports. Их не создают на каждый запрос. Задать dial, TLS handshake, response header, idle и connection limits. Универсальный жёсткий timeout всего primary-ответа нельзя бездумно применять к потоковым ответам; политики для конечных ответов и streaming должны различаться.
 
@@ -67,7 +69,7 @@ Primary и shadow имеют отдельные transports. Их не созда
 
 ## Router
 
-Host индексируется hash map; exact path — map списков кандидатов; prefix — radix tree/trie; regex заранее компилируются. Header/query/cookie применяются к кандидатам. Сложность regex-поиска зависит от количества оставшихся выражений, поэтому их количество и длина ограничиваются.
+Exact path индексируется map списков кандидатов; prefix — сегментным trie; regex заранее компилируются. Host проверяется в правиле, отдельного host-индекса нет. Header/query/cookie применяются к кандидатам. Сложность regex-поиска зависит от количества оставшихся выражений, поэтому их количество и длина ограничиваются.
 
 Приоритет: больший `priority`, затем exact/prefix/regex, затем более длинный prefix, затем лексикографический `route_id`. Сначала применяется глобальный приоритет, а не порядок обхода индексов. Несовпадение дополнительных условий exact-кандидата не должно прекращать поиск prefix/regex-кандидатов.
 
@@ -77,7 +79,7 @@ Host индексируется hash map; exact path — map списков ка
 
 Snapshot содержит неизменяемые маршруты, ссылки на upstream runtime и compiled policies. Health state, счётчики round-robin и token buckets изменяемы отдельно и имеют свою синхронизацию. Неизменяемость snapshot не означает отсутствия синхронизации в этих объектах.
 
-Новые поколения используют совместимые runtime-ресурсы повторно. Для удалённых ресурсов необходим учёт активных пользователей, включая mirror tasks. После retirement закрываются idle connections и прекращаются health checks; активные запросы не обрываются. Число и память удерживаемых поколений ограничиваются политикой admission reload, без принудительного разрушения работающих запросов.
+Каждое новое поколение создаёт новые transports и token buckets; повторного использования совместимых runtime-объектов между поколениями нет. Для удалённых ресурсов необходим учёт активных пользователей, включая mirror tasks. После retirement закрываются idle connections и прекращаются health checks; активные запросы не обрываются. Число и память удерживаемых поколений ограничиваются политикой admission reload, без принудительного разрушения работающих запросов.
 
 ## HTTP-корректность
 

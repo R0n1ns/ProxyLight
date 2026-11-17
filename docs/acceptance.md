@@ -29,3 +29,9 @@ Manifest: planned_scenarios (RPS=0 означает capacity/2), expected_pairs,
 | F11 shutdown | cmd/proxylight, Pool | TestGracefulShutdownPreservesActivePrimary, TestShutdownWithActiveAndFullQueue | Windows и Linux race PASS | 15 s server drain, затем отмена mirror |
 
 Функциональные результаты не означают выполнения overhead <5%. Статусы финальной серии и комплекта добавляются после измерений. Первая попытка Compose выявила принудительное завершение Grafana при grace 20 s; proxy завершился штатно. Повтор с grace 60 s прошёл без ослабления проверки exit code 0.
+
+## Итог целевой серии 20261117T160449Z
+
+Кандидат `6be46ac6b2ac8026223a7920f02396cc476c698e`. Выполнено 8 калибровочных точек: 100/200/400/450 RPS валидны; 425/500/600/800 невалидны. В точке 450 RPS p99 превысил SLO, но уточнение 425 RPS нарушило запас CPU. В заявленной точности граница мощности не получена. Runner остановился до preflight; 10 пар и soak не начинались. Новая длительная серия не запускалась.
+
+Raw data проверены; cleanup прошёл. Отдельные статусы: completed=false, measurement_quality=inconclusive, H1=inconclusive, H2=not_measured. Прежние серии сохранены и не смешаны с новой. Каталог: `bench/results/20261117T160449Z`. Финальная поставка содержит его в архиве измерений.
