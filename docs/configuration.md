@@ -105,3 +105,19 @@ Reload сериализуется либо получает монотонные
 TLS-сертификаты имеют собственный безопасный механизм обновления, если он реализован. Нельзя объявлять обновление listener TLS готовым только на основании reload маршрутов.
 
 Admin закрыт от публичного доступа. В Compose loopback внутри контейнера недоступен соседнему Prometheus: для стенда admin может слушать контейнерный интерфейс в закрытой сети без публичного publish; reload и pprof при этом защищаются отдельно либо выносятся на отдельный listener.
+
+## Реализованные диагностические поля этапа 10
+
+`server.router_mode` принимает `indexed` (по умолчанию) или `linear`; поле статическое. Линейный вариант использует тот же скомпилированный набор правил и нужен для воспроизводимого сравнения matcher.
+
+```yaml
+server:
+  router_mode: indexed
+admin:
+  token_env: PROXYLIGHT_ADMIN_TOKEN
+  pprof: false
+  block_profile_rate: 0
+  mutex_profile_fraction: 0
+```
+
+`admin.pprof` по умолчанию выключен. При включении приложение требует непустой токен из `token_env`; все GET `/debug/pprof/*` доступны только через admin mux с `Authorization: Bearer <token>`. Основной listener диагностические handlers не обслуживает. Block profile rate задаётся в единицах runtime.SetBlockProfileRate, mutex fraction — runtime.SetMutexProfileFraction; значения неотрицательны, ноль выключает сбор. Ненулевые sampling rates без `pprof: true` отклоняются. Все три параметра статические, диагностические прогоны отделяются от чистых измерений overhead.

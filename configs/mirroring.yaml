@@ -1,0 +1,38 @@
+version: 1
+server:
+  listen: ':8080'
+admin:
+  listen: ':9090'
+  token_env: PROXYLIGHT_ADMIN_TOKEN
+mirror_runtime:
+  workers: 16
+  queue_capacity: 256
+  memory_budget_bytes: 33554432
+upstreams:
+  primary:
+    endpoints: ['http://primary:8080']
+    health_path: /healthz
+  canary:
+    endpoints: ['http://canary:8080']
+  shadow:
+    endpoints: ['http://shadow:8080']
+routes:
+  - id: canary
+    priority: 100
+    match:
+      path: {type: prefix, value: /}
+      headers:
+        - {name: X-Release, type: exact, value: canary}
+    upstream: canary
+  - id: primary
+    match:
+      path: {type: prefix, value: /}
+    upstream: primary
+    mirror:
+      enabled: true
+      upstream: shadow
+      ratio: 0.1
+      methods: [GET, HEAD, POST]
+      allowed_headers: [Accept, Content-Type, X-Request-ID]
+      max_body_bytes: 65536
+      timeout: 500ms

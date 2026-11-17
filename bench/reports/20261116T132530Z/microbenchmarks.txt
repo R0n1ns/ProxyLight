@@ -1,0 +1,57 @@
+goos: linux
+goarch: amd64
+pkg: proxylight/internal/router
+cpu: Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
+BenchmarkRouterMixed/indexed/10         	 8265897	       324.5 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/10         	 9529052	       347.2 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/10         	 7964773	       312.5 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/10         	 8003908	       286.8 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/10         	 8677792	       291.5 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/linear/10          	13978790	       178.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/10          	13037762	       168.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/10          	12653104	       181.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/10          	14142535	       170.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/10          	12711907	       173.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/indexed/100        	 4744531	       534.3 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/100        	 4698883	       561.8 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/100        	 4545967	       497.0 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/100        	 4444045	       550.3 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/100        	 4447435	       520.9 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/linear/100         	 2609990	      1100 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/100         	 2590534	      1068 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/100         	 2352520	      1049 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/100         	 2229746	      1101 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/100         	 2299149	       988.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/indexed/1000       	  936836	      3096 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/1000       	  902569	      2749 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/1000       	  894601	      3017 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/1000       	 1000000	      2562 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/indexed/1000       	  831817	      2658 ns/op	      44 B/op	       1 allocs/op
+BenchmarkRouterMixed/linear/1000        	  238350	     12880 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/1000        	  187359	     10946 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/1000        	  183661	     12531 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/1000        	  216524	     14345 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRouterMixed/linear/1000        	  187452	     12254 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	proxylight/internal/router	90.118s
+goos: linux
+goarch: amd64
+pkg: proxylight/internal/mirror
+cpu: Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
+BenchmarkCapture/1024         	 3363938	       791.7 ns/op	1293.39 MB/s	    1232 B/op	       4 allocs/op
+BenchmarkCapture/1024         	 2870966	       752.1 ns/op	1361.44 MB/s	    1232 B/op	       4 allocs/op
+BenchmarkCapture/1024         	 3064944	       804.2 ns/op	1273.25 MB/s	    1232 B/op	       4 allocs/op
+BenchmarkCapture/1024         	 3056755	       776.2 ns/op	1319.20 MB/s	    1232 B/op	       4 allocs/op
+BenchmarkCapture/1024         	 2881408	       862.9 ns/op	1186.71 MB/s	    1232 B/op	       4 allocs/op
+BenchmarkCapture/16384        	  476206	      5653 ns/op	2898.04 MB/s	   16592 B/op	       4 allocs/op
+BenchmarkCapture/16384        	  400200	      5338 ns/op	3069.12 MB/s	   16592 B/op	       4 allocs/op
+BenchmarkCapture/16384        	  485944	      5151 ns/op	3180.93 MB/s	   16592 B/op	       4 allocs/op
+BenchmarkCapture/16384        	  444546	      6348 ns/op	2580.97 MB/s	   16592 B/op	       4 allocs/op
+BenchmarkCapture/16384        	  506620	      6903 ns/op	2373.58 MB/s	   16592 B/op	       4 allocs/op
+BenchmarkCapture/65536        	   83547	     26040 ns/op	2516.77 MB/s	   65747 B/op	       4 allocs/op
+BenchmarkCapture/65536        	  103803	     24321 ns/op	2694.58 MB/s	   65747 B/op	       4 allocs/op
+BenchmarkCapture/65536        	  127168	     26238 ns/op	2497.75 MB/s	   65746 B/op	       4 allocs/op
+BenchmarkCapture/65536        	   76801	     33510 ns/op	1955.70 MB/s	   65746 B/op	       4 allocs/op
+BenchmarkCapture/65536        	   58303	     34727 ns/op	1887.18 MB/s	   65746 B/op	       4 allocs/op
+PASS
+ok  	proxylight/internal/mirror	52.001s
