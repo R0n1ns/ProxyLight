@@ -1,0 +1,23 @@
+{
+  "base_commit": "c6024c27c141272b4e6ca0be8e39af7079bddeee",
+  "bootstrap_seed": 42,
+  "docker_resources": "8 8193212416 6.18.58.1-microsoft-standard-WSL2",
+  "generator_script_sha256": "5de71e579387b0afcf892e13d0e9df971dcd695c6e035e2489ba9e8001f8440d",
+  "go": "go1.27.0",
+  "host_os": "windows",
+  "image_id": "sha256:52730df69e68a04ec3b711fbb6967a2a9cbae30712bc73e4e649dcbef41653fa",
+  "k6_image": "grafana/k6:1.3.0@sha256:3ddc8b1a33a2c3d8edc6e99b6a762ae36cba08788463458f5e6a7703e14eb77d",
+  "latency_definition": "k6 http_req_duration: sending+waiting+receiving; connection/TLS setup retained separately in raw data",
+  "limits": {
+    "generator": "CPU 2-3, 2 CPU, 3GiB",
+    "observer": "CPU 6, 1 CPU, 128MiB",
+    "primary": "CPU 4, 1 CPU, 256MiB",
+    "proxy": "CPU 0-1, 2 CPU, 512MiB, GOMEMLIMIT=384MiB",
+    "shadow": "CPU 5, 1 CPU, 256MiB"
+  },
+  "source_sha256": "99ac91f656532c0e845b58e992423c06590fec6af70d813eea5c1c081ab9f69b",
+  "started_utc": "2026-11-16T13:25:31.897937Z",
+  "suite": "full",
+  "warmup": "separate generator invocation; proxy/backend runtime and pools stay warm; all measured arrivals have clean counter boundaries",
+  "working_tree_status": " M README.md\n M docs/README.md\n M docs/configuration.md\n M docs/development-plan.md\n M go.mod\n?? .dockerignore\n?? .github/\n?? .gitignore\n?? .idea/.name\n?? .idea/inspectionProfiles/\n?? .idea/modules.xml\n?? .idea/proxyLight.iml\n?? Dockerfile\n?? bench/\n?? cmd/\n?? compose.yaml\n?? configs/\n?? deploy/\n?? docs/benchmark-stage.md\n?? docs/e2e-results.md\n?? docs/e2e.md\n?? docs/kubernetes-stage.md\n?? docs/local-prototype.md\n?? go.sum\n?? integration/\n?? internal/\n?? task\n"
+}

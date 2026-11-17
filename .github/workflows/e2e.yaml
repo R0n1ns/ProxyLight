@@ -1,0 +1,51 @@
+name: Container E2E
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'cmd/**'
+      - 'internal/**'
+      - 'integration/**'
+      - 'deploy/**'
+      - 'configs/**'
+      - 'Dockerfile'
+      - 'compose.yaml'
+      - 'go.*'
+      - '.github/workflows/e2e.yaml'
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check formatting, vet, tests, race and build
+        run: |
+          test -z "$(gofmt -l cmd internal integration)"
+          go vet ./...
+          go test -race ./...
+          go build -buildvcs=false ./cmd/...
+      - name: Install checksum-pinned kind
+        run: go run ./cmd/e2e-tools
+      - name: Build application image
+        run: docker build -t proxylight:e2e .
+      - name: Compose and kind
+        env:
+          PROXYLIGHT_E2E: '1'
+          PROXYLIGHT_E2E_SKIP_BUILD: '1'
+        run: |
+          set -o pipefail
+          go test -json -count=1 -timeout=25m ./integration/e2e | tee .cache/e2e-test.jsonl
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-e2e
+          include-hidden-files: true
+          path: |
+            .cache/e2e-test.jsonl
+            .cache/e2e/**
+            !.cache/e2e/**/work/**
+          retention-days: 14

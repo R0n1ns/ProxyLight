@@ -1,0 +1,9 @@
+.cache/
+bin/
+bench/results/
+*.exe
+__pycache__/
+*.pyc
+
+.idea/
+delivery/

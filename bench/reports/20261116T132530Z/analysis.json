@@ -1,0 +1,163 @@
+{
+  "completed": true,
+  "cleanup_passed": true,
+  "raw_verified": true,
+  "cases": 136,
+  "invalid_cases": [
+    "body-2-0-000",
+    "body-2-0-010",
+    "body-3-1024-000",
+    "body-3-131072-010",
+    "cal-h1-02400",
+    "cal-h1-03200",
+    "cal-h2-01000",
+    "cal-h2-01200",
+    "cal-h2-01600",
+    "core-h1-1-010",
+    "fault-500",
+    "fault-normal",
+    "fault-slow",
+    "fault-timeout",
+    "fault-unavailable",
+    "load-3-50-000",
+    "load-3-50-010",
+    "load-3-75-000",
+    "load-3-90-000",
+    "load-3-90-010",
+    "profile-100",
+    "ratio-2-100",
+    "ratio-3-001",
+    "ratio-3-010",
+    "ratio-3-050",
+    "router-3-10-indexed",
+    "router-3-10-linear",
+    "router-3-100-indexed",
+    "router-3-100-linear",
+    "soak"
+  ],
+  "acceptance": {
+    "h1": {
+      "status": "inconclusive",
+      "reasons": [
+        "invalid generator/raw data or incomplete accounting"
+      ],
+      "overhead_percent": null,
+      "delta_ms": null,
+      "valid_pairs": 4,
+      "pairs": [
+        {
+          "pair": 1,
+          "baseline_p99_ms": 27.210086,
+          "mirror_p99_ms": 171.10386156000055,
+          "overhead_percent": 528.8251406482161,
+          "delta_ms": 143.89377556000056,
+          "valid": false
+        },
+        {
+          "pair": 2,
+          "baseline_p99_ms": 21.996594,
+          "mirror_p99_ms": 18.311573,
+          "overhead_percent": -16.75268907540869,
+          "delta_ms": -3.6850210000000025,
+          "valid": true
+        },
+        {
+          "pair": 3,
+          "baseline_p99_ms": 17.41578508,
+          "mirror_p99_ms": 17.068322,
+          "overhead_percent": -1.9951043171692606,
+          "delta_ms": -0.3474630800000007,
+          "valid": true
+        },
+        {
+          "pair": 4,
+          "baseline_p99_ms": 16.081179,
+          "mirror_p99_ms": 17.234109,
+          "overhead_percent": 7.169437017024682,
+          "delta_ms": 1.1529300000000013,
+          "valid": true
+        },
+        {
+          "pair": 5,
+          "baseline_p99_ms": 16.479597,
+          "mirror_p99_ms": 17.521300340000014,
+          "overhead_percent": 6.321169989775943,
+          "delta_ms": 1.0417033400000157,
+          "valid": true
+        }
+      ]
+    },
+    "h2": {
+      "status": "pass",
+      "reasons": [],
+      "overhead_percent": {
+        "estimate": 1.4418049897622098,
+        "lower": 0.22752595509250018,
+        "upper": 2.6560840244319195,
+        "repeats": 5
+      },
+      "delta_ms": {
+        "estimate": 0.20602769000000015,
+        "lower": 0.033599799999999645,
+        "upper": 0.3784555800000007,
+        "repeats": 5
+      },
+      "valid_pairs": 5,
+      "pairs": [
+        {
+          "pair": 1,
+          "baseline_p99_ms": 14.518629,
+          "mirror_p99_ms": 14.558961,
+          "overhead_percent": 0.27779482484193707,
+          "delta_ms": 0.04033199999999937,
+          "valid": true
+        },
+        {
+          "pair": 2,
+          "baseline_p99_ms": 14.677463,
+          "mirror_p99_ms": 14.86373,
+          "overhead_percent": 1.2690680943975075,
+          "delta_ms": 0.18626700000000085,
+          "valid": true
+        },
+        {
+          "pair": 3,
+          "baseline_p99_ms": 14.399996,
+          "mirror_p99_ms": 14.35053,
+          "overhead_percent": -0.34351398430944036,
+          "delta_ms": -0.049466000000000676,
+          "valid": true
+        },
+        {
+          "pair": 4,
+          "baseline_p99_ms": 14.192751549999999,
+          "mirror_p99_ms": 14.625728,
+          "overhead_percent": 3.050687165731447,
+          "delta_ms": 0.43297645000000173,
+          "valid": true
+        },
+        {
+          "pair": 5,
+          "baseline_p99_ms": 14.214233,
+          "mirror_p99_ms": 14.634262,
+          "overhead_percent": 2.954988848149598,
+          "delta_ms": 0.42002899999999954,
+          "valid": true
+        }
+      ]
+    }
+  },
+  "method": "Mean paired relative p99 differences; percentile bootstrap over independent run pairs (10000 resamples, seed 42). Request samples are not treated as independent repeats.",
+  "suite": "full",
+  "incomplete_cases": [],
+  "analysis_script_sha256": "2eb83f93cf3ed60d11208fe9d29fba33a7200475f3d442cdb380cd5b738ad5de",
+  "functional_failures": [
+    "fault-500",
+    "fault-normal",
+    "fault-slow",
+    "fault-timeout",
+    "fault-unavailable",
+    "soak"
+  ],
+  "report_encoding_normalized": "utf-8; original verification script archived in inputs/analyze-verified.py"
+}

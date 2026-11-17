@@ -1,0 +1,9 @@
+version: 1
+server:
+  listen: ':8080'
+admin:
+  listen: ':9090'
+mirror_runtime:
+  workers: 16
+  queue_capacity: 256
+  memory_budget_bytes: 33554432

@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: primary
+  namespace: proxylight
+spec:
+  selector:
+    matchLabels: {app: primary}
+  template:
+    metadata:
+      labels: {app: primary}
+    spec:
+      containers:
+        - name: fixture
+          image: proxylight:local
+          imagePullPolicy: IfNotPresent
+          command: [/usr/local/bin/fixture]
+          env: [{name: SERVICE_NAME, value: primary}]
+          ports: [{name: web, containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /healthz, port: web}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: primary
+  namespace: proxylight
+spec:
+  selector: {app: primary}
+  ports: [{name: web, port: 80, targetPort: web}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shadow
+  namespace: proxylight
+spec:
+  selector:
+    matchLabels: {app: shadow}
+  template:
+    metadata:
+      labels: {app: shadow}
+    spec:
+      containers:
+        - name: fixture
+          image: proxylight:local
+          imagePullPolicy: IfNotPresent
+          command: [/usr/local/bin/fixture]
+          env: [{name: SERVICE_NAME, value: shadow}]
+          ports: [{name: web, containerPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shadow
+  namespace: proxylight
+spec:
+  selector: {app: shadow}
+  ports: [{name: web, port: 80, targetPort: web}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo
+  namespace: proxylight
+spec:
+  ingressClassName: proxylight
+  rules:
+    - host: demo.example.test
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: primary
+                port: {name: web}
+---
+apiVersion: proxylight.io/v1alpha1
+kind: ProxyPolicy
+metadata:
+  name: demo-shadow
+  namespace: proxylight
+spec:
+  ingressName: demo
+  mirror:
+    service: shadow
+    port: 80
+    ratio: 1

@@ -1,0 +1,58 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: proxypolicies.proxylight.io
+spec:
+  group: proxylight.io
+  scope: Namespaced
+  names:
+    plural: proxypolicies
+    singular: proxypolicy
+    kind: ProxyPolicy
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [ingressName]
+              properties:
+                ingressName:
+                  type: string
+                  minLength: 1
+                  pattern: '^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$'
+                headers: &predicates
+                  type: array
+                  maxItems: 32
+                  items:
+                    type: object
+                    required: [name, type]
+                    properties:
+                      name: {type: string, minLength: 1, maxLength: 256}
+                      type: {type: string, enum: [exact, prefix, regex, present]}
+                      value: {type: string, maxLength: 2048}
+                query: *predicates
+                cookies: *predicates
+                mirror:
+                  type: object
+                  required: [service, port, ratio]
+                  properties:
+                    service:
+                      type: string
+                      pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'
+                    port: {type: integer, minimum: 1, maximum: 65535}
+                    ratio: {type: number, minimum: 0, maximum: 1}
+                    timeout: {type: string, default: 500ms}
+                    maxBodyBytes: {type: integer, minimum: 1, maximum: 33554432, default: 65536}
+                    allowedHeaders:
+                      type: array
+                      maxItems: 64
+                      items: {type: string, maxLength: 256}
+                    methods:
+                      type: array
+                      items: {type: string, enum: [GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS]}

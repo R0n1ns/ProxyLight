@@ -1,0 +1,14 @@
+version: 1
+server:
+  listen: ':8080'
+admin:
+  listen: '127.0.0.1:9090'
+  token_env: PROXYLIGHT_ADMIN_TOKEN
+upstreams:
+  primary:
+    endpoints: ['http://127.0.0.1:8081']
+routes:
+  - id: primary
+    match:
+      path: {type: prefix, value: /}
+    upstream: primary

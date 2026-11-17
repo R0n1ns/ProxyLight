@@ -1,0 +1,3920 @@
+{
+  "version": 1,
+  "server": {
+    "router_mode": "indexed",
+    "listen": ":8080",
+    "read_header_timeout": "0s",
+    "idle_timeout": "0s",
+    "max_header_bytes": 0,
+    "max_inflight": 0,
+    "cert_file": "",
+    "key_file": ""
+  },
+  "admin": {
+    "listen": ":9090",
+    "token_env": "PROXYLIGHT_ADMIN_TOKEN",
+    "pprof": true,
+    "block_profile_rate": 0,
+    "mutex_profile_fraction": 0
+  },
+  "mirror_runtime": {
+    "workers": 16,
+    "queue_capacity": 256,
+    "memory_budget_bytes": 33554432
+  },
+  "upstreams": {
+    "primary": {
+      "allow_empty": false,
+      "endpoints": [
+        "http://primary:8080"
+      ],
+      "response_header_timeout": "0s",
+      "health_path": "",
+      "fallback": ""
+    },
+    "shadow": {
+      "allow_empty": false,
+      "endpoints": [
+        "http://shadow:8080"
+      ],
+      "response_header_timeout": "0s",
+      "health_path": "",
+      "fallback": ""
+    }
+  },
+  "routes": [
+    {
+      "id": "r0000",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/0"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0001",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/1"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0002",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/2"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0003",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/3"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0004",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/4"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0005",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/5"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0006",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/6"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0007",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/7"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0008",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/8"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0009",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/9/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0010",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/10"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0011",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/11"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0012",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/12"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0013",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/13"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0014",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/14"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0015",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/15"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0016",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/16"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0017",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/17"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0018",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/18"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0019",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/19/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0020",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/20"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0021",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/21"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0022",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/22"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0023",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/23"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0024",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/24"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0025",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/25"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0026",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/26"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0027",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/27"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0028",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/28"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0029",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/29/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0030",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/30"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0031",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/31"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0032",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/32"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0033",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/33"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0034",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/34"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0035",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/35"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0036",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/36"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0037",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/37"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0038",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/38"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0039",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/39/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0040",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/40"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0041",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/41"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0042",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/42"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0043",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/43"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0044",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/44"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0045",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/45"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0046",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/46"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0047",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/47"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0048",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/48"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0049",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/49/[0-9]+"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0050",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/50"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0051",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/51"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0052",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/52"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0053",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/53"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0054",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/54"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0055",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/55"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0056",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/56"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0057",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/57"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0058",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/58"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0059",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/59/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0060",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/60"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0061",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/61"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0062",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/62"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0063",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/63"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0064",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/64"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0065",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/65"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0066",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/66"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0067",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/67"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0068",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/68"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0069",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/69/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0070",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/70"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0071",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/71"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0072",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/72"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0073",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/73"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0074",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/74"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0075",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/75"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0076",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/76"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0077",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/77"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0078",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/78"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0079",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/79/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0080",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/80"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0081",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/81"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0082",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/82"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0083",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/83"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0084",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/84"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0085",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/85"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0086",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/86"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0087",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/87"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0088",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/88"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0089",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/89/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0090",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/90"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0091",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/91"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0092",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/92"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0093",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/93"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0094",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/94"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0095",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "exact",
+          "value": "/bench/exact/95"
+        },
+        "headers": [
+          {
+            "name": "X-Bench",
+            "type": "exact",
+            "value": "yes"
+          }
+        ],
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0096",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/96"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0097",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/97"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0098",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "prefix",
+          "value": "/bench/prefix/98"
+        },
+        "headers": null,
+        "query": [
+          {
+            "name": "v",
+            "type": "exact",
+            "value": "1"
+          }
+        ],
+        "cookies": null
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    },
+    {
+      "id": "r0099",
+      "priority": 0,
+      "match": {
+        "host": "bench.test",
+        "methods": null,
+        "path": {
+          "name": "",
+          "type": "regex",
+          "value": "/bench/regex/99/[0-9]+"
+        },
+        "headers": null,
+        "query": null,
+        "cookies": [
+          {
+            "name": "bench",
+            "type": "exact",
+            "value": "canary"
+          }
+        ]
+      },
+      "upstream": "primary",
+      "mirror": {
+        "enabled": true,
+        "upstream": "shadow",
+        "ratio": 0.1,
+        "timeout": "500ms",
+        "max_body_bytes": 65536,
+        "allowed_headers": [
+          "Content-Type"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      "rate_limit": {
+        "rps": 0,
+        "burst": 0
+      }
+    }
+  ],
+  "fallback": {
+    "status": 0
+  }
+}
